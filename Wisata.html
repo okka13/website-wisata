@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Info Pariwisata Indonesia</title>
+  <link rel="stylesheet" href="wisat.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">Info Pariwisata Indonesia</h1>
+      <nav class="main-nav">
+        <button id="menuHome" class="nav-btn active">Home</button>
+        <button id="menuAbout" class="nav-btn">About</button>
+        <button id="menuKontak" class="nav-btn">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME (Hero slider) -->
+  <section id="homeSection" class="section">
+    <div class="hero-slider" id="heroSlider" aria-hidden="false">
+      <!-- slides injected by JS -->
+      <button id="prevBtn" class="slider-btn" aria-label="Previous slide">‹</button>
+      <button id="nextBtn" class="slider-btn" aria-label="Next slide">›</button>
+      <div class="slide-fog" aria-hidden="true"></div>
+    </div>
+    <!-- Video Section -->
+    <div class="video-section">
+      <h2>Jelajahi Keindahan Indonesia</h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/4vHn0rH8f7A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <p>Temukan destinasi wisata terbaik di Indonesia dengan pemandangan alam yang menakjubkan.</p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+      <h2>Mengapa Memilih Wisata Indonesia?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=500&q=80" alt="Alam">
+          <h3>Keanekaragaman Alam</h3>
+          <p>Dari pantai hingga gunung, Indonesia menawarkan keindahan alam yang luar biasa.</p>
+        </div>
+        <div class="feature-item">
+          <img src="https://images.unsplash.com/photo-1582515073490-39981397c445?auto=format&fit=crop&w=500&q=80" alt="Budaya">
+          <h3>Riwayat Budaya Kaya</h3>
+          <p>Jelajahi warisan budaya dan sejarah yang kaya di berbagai daerah.</p>
+        </div>
+        <div class="feature-item">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=500&q=80" alt="Kuliner">
+          <h3>Kuliner Lezat</h3>
+          <p>Rasakan cita rasa kuliner Indonesia yang autentik dan beragam.</p>
+        </div>
+      </div>
+      <div class="cta-button">
+        <button onclick="showPage('about')">Mulai Jelajah</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT (Search & Cards) -->
+  <section id="aboutSection" class="section hidden">
+    <div class="about-intro">
+      <h2>Temukan Destinasi Wisata Terbaik di Indonesia</h2>
+      <p>Jelajahi berbagai tempat wisata menarik dari pantai yang indah hingga gunung yang megah. Gunakan fitur pencarian dan kategori untuk menemukan destinasi impian Anda.</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Cari tempat wisata..." />
+      <div class="kategori" id="kategoriWrap">
+        <button class="kategori-btn active" data-kategori="all">Semua</button>
+        <button class="kategori-btn" data-kategori="Pantai">Pantai</button>
+        <button class="kategori-btn" data-kategori="Gunung">Gunung</button>
+        <button class="kategori-btn" data-kategori="Budaya">Budaya</button>
+        <button class="kategori-btn" data-kategori="Sejarah">Sejarah</button>
+      </div>
+    </div>
+
+    <div id="wisataContainer" class="card-container"></div>
+
+    <h3 style="text-align:center;margin-top:20px;">Tempat Wisata Favorite Saya</h3>
+    <div id="favoriteContainer" class="favorite-container"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontakSection" class="section hidden">
+    <h2 style="text-align:center;">Hubungi Kami</h2>
+    <form id="kontakForm" class="kontak-form">
+      <input type="text" id="nama" placeholder="Nama" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <textarea id="pesan" placeholder="Pesan atau Saran" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <p id="notifikasi" class="notif hidden">Pesan terkirim!</p>
+  </section>
+
+  <!-- MODAL DETAIL -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-content" id="detailContent">
+      <button id="closeModal" class="close-btn" aria-label="Close modal">&times;</button>
+      <!-- content injected -->
+    </div>
+  </div>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
